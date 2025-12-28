@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelPro - Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <span>HostelPro</span>
+                </div>
+            </div>
+            
+            <nav class="breadcrumb">
+                <span id="breadcrumbText">Dashboard</span>
+            </nav>
+            
+            <div class="header-right">
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                <div class="admin-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Admin" class="admin-avatar">
+                    <div class="admin-dropdown">
+                        <div class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-page="rooms">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </div>
+            <div class="nav-item" data-page="students">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </div>
+            <div class="nav-item" data-page="fees">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Fees</span>
+            </div>
+            <div class="nav-item" data-page="complaints">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Complaints</span>
+            </div>
+            <div class="nav-item" data-page="reports">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </div>
+            <div class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard">
+            <div class="page-header">
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's what's happening at your hostel today.</p>
+            </div>
+            
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-number" data-target="150">0</h3>
+                        <p class="kpi-label">Total Rooms</p>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon occupied">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-number" data-target="128">0</h3>
+                        <p class="kpi-label">Occupied Rooms</p>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon students">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-number" data-target="245">0</h3>
+                        <p class="kpi-label">Total Students</p>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon complaints">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-number" data-target="7">0</h3>
+                        <p class="kpi-label">Pending Complaints</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Room Occupancy</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item occupied">Occupied</span>
+                            <span class="legend-item vacant">Vacant</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="occupancyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Fee Collection</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item paid">Paid</span>
+                            <span class="legend-item pending">Pending</span>
+                            <span class="legend-item overdue">Overdue</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="feeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activities -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3>Recent Activities</h3>
+                    <button class="view-all-btn">View All</button>
+                </div>
+                <div class="activity-timeline">
+                    <div class="activity-item">
+                        <div class="activity-icon new-student">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>New student admission</strong></p>
+                            <span>John Doe admitted to Room 205</span>
+                            <time>2 hours ago</time>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon payment">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>Fee payment received</strong></p>
+                            <span>Sarah Wilson paid monthly fee</span>
+                            <time>4 hours ago</time>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon complaint">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p><strong>New complaint filed</strong></p>
+                            <span>AC not working in Room 301</span>
+                            <time>6 hours ago</time>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Rooms Page -->
+        <div class="page" id="rooms">
+            <div class="page-header">
+                <h1>Room Management</h1>
+                <button class="add-btn" id="addRoomBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Room
+                </button>
+            </div>
+            
+            <div class="filters-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search rooms..." id="roomSearch">
+                </div>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="all">All</button>
+                    <button class="filter-pill" data-filter="occupied">Occupied</button>
+                    <button class="filter-pill" data-filter="vacant">Vacant</button>
+                    <button class="filter-pill" data-filter="maintenance">Maintenance</button>
+                </div>
+            </div>
+            
+            <div class="rooms-grid" id="roomsGrid">
+                <!-- Room cards will be dynamically generated -->
+            </div>
+        </div>
+
+        <!-- Students Page -->
+        <div class="page" id="students">
+            <div class="page-header">
+                <h1>Student Management</h1>
+                <button class="add-btn" id="addStudentBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Student
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Room</th>
+                            <th>Contact</th>
+                            <th>Fee Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- Student rows will be dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Fees Page -->
+        <div class="page" id="fees">
+            <div class="page-header">
+                <h1>Fee Management</h1>
+                <div class="page-actions">
+                    <button class="secondary-btn">Export Report</button>
+                    <button class="add-btn">Record Payment</button>
+                </div>
+            </div>
+            
+            <div class="fee-summary-grid">
+                <div class="fee-summary-card paid">
+                    <div class="fee-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="fee-content">
+                        <h3 class="fee-amount">₹2,45,000</h3>
+                        <p class="fee-label">Paid This Month</p>
+                        <div class="fee-progress">
+                            <div class="progress-bar" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fee-summary-card pending">
+                    <div class="fee-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="fee-content">
+                        <h3 class="fee-amount">₹45,000</h3>
+                        <p class="fee-label">Pending</p>
+                        <div class="fee-progress">
+                            <div class="progress-bar" style="width: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fee-summary-card overdue">
+                    <div class="fee-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="fee-content">
+                        <h3 class="fee-amount">₹22,000</h3>
+                        <p class="fee-label">Overdue</p>
+                        <div class="fee-progress">
+                            <div class="progress-bar" style="width: 7%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fee-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Room</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feesTableBody">
+                        <!-- Fee rows will be dynamically generated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Complaints Page -->
+        <div class="page" id="complaints">
+            <div class="page-header">
+                <h1>Complaint Management</h1>
+                <button class="add-btn">New Complaint</button>
+            </div>
+            
+            <div class="complaints-container">
+                <div class="complaint-filters">
+                    <button class="filter-pill active" data-status="all">All</button>
+                    <button class="filter-pill" data-status="pending">Pending</button>
+                    <button class="filter-pill" data-status="in-progress">In Progress</button>
+                    <button class="filter-pill" data-status="resolved">Resolved</button>
+                </div>
+                
+                <div class="complaints-list" id="complaintsList">
+                    <!-- Complaint cards will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div class="page" id="reports">
+            <div class="page-header">
+                <h1>Reports & Analytics</h1>
+                <div class="date-range-picker">
+                    <input type="date" id="startDate">
+                    <span>to</span>
+                    <input type="date" id="endDate">
+                    <button class="secondary-btn">Apply</button>
+                </div>
+            </div>
+            
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Occupancy Report</h3>
+                    <div class="report-chart">
+                        <canvas id="occupancyReportChart"></canvas>
+                    </div>
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+                
+                <div class="report-card">
+                    <h3>Revenue Report</h3>
+                    <div class="report-chart">
+                        <canvas id="revenueReportChart"></canvas>
+                    </div>
+                    <button class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settings">
+            <div class="page-header">
+                <h1>Settings</h1>
+                <p>Manage your hostel preferences and configurations</p>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>General Settings</h3>
+                    <div class="setting-item">
+                        <label>Hostel Name</label>
+                        <input type="text" value="HostelPro Management">
+                    </div>
+                    <div class="setting-item">
+                        <label>Contact Email</label>
+                        <input type="email" value="admin@hostelpro.com">
+                    </div>
+                    <div class="setting-item">
+                        <label>Phone Number</label>
+                        <input type="tel" value="+1 (555) 123-4567">
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Preferences</h3>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="themeToggle">
+                            <label for="themeToggle" class="toggle-label">
+                                <span class="toggle-text">Dark Mode</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Email Notifications</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="emailNotifications" checked>
+                            <label for="emailNotifications" class="toggle-label">
+                                <span class="toggle-text">Enabled</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-actions">
+                <button class="save-btn">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="addRoomModal">
+            <div class="modal-header">
+                <h3>Add New Room</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addRoomForm">
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Room Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option value="single">Single</option>
+                            <option value="double">Double</option>
+                            <option value="triple">Triple</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Rent</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn modal-close">Cancel</button>
+                        <button type="submit" class="add-btn">Add Room</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay">
+        <div class="drawer" id="studentDrawer">
+            <div class="drawer-header">
+                <h3>Student Details</h3>
+                <button class="drawer-close">&times;</button>
+            </div>
+            <div class="drawer-tabs">
+                <button class="tab-btn active" data-tab="profile">Profile</button>
+                <button class="tab-btn" data-tab="room">Room</button>
+                <button class="tab-btn" data-tab="fees">Fees</button>
+                <button class="tab-btn" data-tab="complaints">Complaints</button>
+            </div>
+            <div class="drawer-content">
+                <div class="tab-content active" id="profile">
+                    <div class="student-profile">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Student" class="student-avatar">
+                        <h4>John Doe</h4>
+                        <p>Student ID: STU001</p>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <label>Email</label>
+                            <span>john.doe@email.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Phone</label>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Emergency Contact</label>
+                            <span>+1 (555) 987-6543</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
